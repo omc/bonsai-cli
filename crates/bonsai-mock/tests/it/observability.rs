@@ -297,7 +297,7 @@ async fn metrics_bounds() {
     // in between (the bound then moves a day).
     let start_of_day_30_days_ago = || {
         (Timestamp::now() - days(30))
-            .to_zoned(jiff::tz::TimeZone::UTC)
+            .to_zoned_datetime(jiff::tz::TimeZone::UTC)
             .start_of_day()
             .unwrap()
             .timestamp()
