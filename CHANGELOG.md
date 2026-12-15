@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Changed
+
+- The `get_cluster_usage`, `get_cluster_metrics` and `get_cluster_top_queries` MCP tools say that what they return depends on the cluster's plan, and that a refusal names the plan that has it. The commands table of `bonsai skill` says the same.
+
 ## [0.7.0] - 2026-11-20
 
 ### Added
