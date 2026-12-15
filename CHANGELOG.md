@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [0.7.1] - 2026-12-14
+
 ### Changed
 
 - The `get_cluster_usage`, `get_cluster_metrics` and `get_cluster_top_queries` MCP tools say that what they return depends on the cluster's plan, and that a refusal names the plan that has it. The commands table of `bonsai skill` says the same.
@@ -127,7 +129,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 - First pre-release: browser and token login, `whoami`, `doctor`, creating, showing, renaming, resizing and destroying clusters, connection URLs, usage, metrics, top search terms, Actions, the plan, region, space and release catalogue, `bonsai api`, shell completions and the Claude Code skill.
 
-[Unreleased]: https://github.com/omc/bonsai-cli/compare/v0.7.0...HEAD
+[Unreleased]: https://github.com/omc/bonsai-cli/compare/v0.7.1...HEAD
+[0.7.1]: https://github.com/omc/bonsai-cli/compare/v0.7.0...v0.7.1
 [0.7.0]: https://github.com/omc/bonsai-cli/compare/v0.6.1...v0.7.0
 [0.6.1]: https://github.com/omc/bonsai-cli/compare/v0.6.0...v0.6.1
 [0.6.0]: https://github.com/omc/bonsai-cli/compare/v0.5.0...v0.6.0
