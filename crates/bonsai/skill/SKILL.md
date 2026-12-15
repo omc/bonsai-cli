@@ -33,9 +33,9 @@ Everything about clusters is a subcommand of `cluster`: list, create, change, co
 | Destroy | `bonsai cluster destroy <cluster> --confirm <current-name> --json --no-input` |
 | Connection URL, into the app's env file | `bonsai cluster url <cluster> --write .env --json --no-input` (see Secrets) |
 | Indices, documents, search | `bonsai cluster request <cluster> <METHOD> <path> --json --no-input` (see Data) |
-| Docs, shards and size against the plan's limits | `bonsai cluster usage <cluster> --since 7d --json` |
-| Request rates, errors, latency | `bonsai cluster metrics <cluster> --since 1h --json` |
-| Top search terms | `bonsai cluster queries <cluster> --json` |
+| Docs, shards and size against the plan's limits (not on every plan) | `bonsai cluster usage <cluster> --since 7d --json` |
+| Request rates, errors, latency (how far back depends on the plan) | `bonsai cluster metrics <cluster> --since 1h --json` |
+| Top search terms (not on every plan) | `bonsai cluster queries <cluster> --json` |
 | Past changes | `bonsai cluster history <cluster> --json`, `bonsai action show <action-id> --json` |
 | Plans, and where they're offered | `bonsai plans --json` (`--region <region>` for one region), `bonsai regions --plan <plan> --json` |
 | Other catalogue | `bonsai regions --json`, `bonsai releases --json`, `bonsai spaces --json` |
