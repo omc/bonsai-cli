@@ -891,6 +891,26 @@ mod tests {
     }
 
     #[test]
+    fn a_plan_refusal_names_the_plan_and_where_to_change_it() {
+        let problem: Problem = serde_json::from_value(serde_json::json!({
+            "type": "https://bonsai.io/docs/api/errors/feature_not_enabled",
+            "title": "Forbidden",
+            "status": 403,
+            "code": "feature_not_enabled",
+            "detail": "Usage history is included from the Standard plan.",
+            "details": [],
+            "action_url": "https://app.bonsai.io/accounts/acme/clusters/search-1/plan",
+        }))
+        .unwrap();
+
+        assert_eq!(
+            told(&problem),
+            "Usage history is included from the Standard plan. (feature_not_enabled)\n\
+             See https://app.bonsai.io/accounts/acme/clusters/search-1/plan"
+        );
+    }
+
+    #[test]
     fn a_slow_first_read_comes_out_of_the_wait() {
         let secs = Duration::from_secs;
         let limits = behind_a_router();
