@@ -33,13 +33,14 @@ github-attestations = true
 # dist's default for this target, macos-14, was retired on 2026-11-02. The Linux
 # builds run on RunsOn, as in ci.yml (the arm64 one on Graviton); RunsOn has no macOS.
 # Their runner reaches the job through dist's build matrix, where `${{ }}` is never
-# evaluated, so their RunsOn key is fixed instead of the run ID: two releases at once
-# could swap runners, which are the same spec. `global` is written into release.yml
-# itself, so it keeps the run ID.
+# evaluated, so they can't carry the run ID. They use bare `runs-on`, because RunsOn
+# v3.8 refuses a `runs-on=` value that isn't the run ID. Two releases at once could
+# swap runners, which are the same spec. `global` is written into release.yml itself,
+# so it keeps the run ID.
 [dist.github-custom-runners]
 aarch64-apple-darwin = "macos-15"
-x86_64-unknown-linux-musl = "runs-on=bonsai-dist-x64/cpu=4/family=c7i+m7i/image=ubuntu24-full-x64"
-aarch64-unknown-linux-musl = "runs-on=bonsai-dist-arm/cpu=4/family=c8g.*/image=ubuntu24-full-arm64"
+x86_64-unknown-linux-musl = "runs-on/cpu=4/family=c7i+m7i/image=ubuntu24-full-x64"
+aarch64-unknown-linux-musl = "runs-on/cpu=4/family=c8g.*/image=ubuntu24-full-arm64"
 global = "runs-on=${{ github.run_id }}/cpu=2/family=c7i+m7i/image=ubuntu24-full-x64"
 
 # ci-green reads ci's runs. release.yml grants only `contents` otherwise.
