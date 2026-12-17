@@ -156,7 +156,7 @@ jobs:
       format('runs-on={0}-nix/cpu=8/family=c7i+m7i/image=ubuntu24-full-x64', github.run_id) }}
     steps:
       - uses: actions/checkout@v7
-      - uses: cachix/install-nix-action@v31
+      - uses: cachix/install-nix-action@v32
       - run: nix build -L
       - run: ./result/bin/bonsai version
         env:
